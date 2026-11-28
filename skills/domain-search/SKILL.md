@@ -12,7 +12,7 @@ You come up with the names together with the user; Spaicely says which are free.
 Use one of these, whichever you have:
 
 - **MCP tool** `domains.search` on `https://mcp.spaicely.com/mcp/public` (no OAuth). Arguments: `names` (list), optionally `extensions` (list) and `verify` (see below).
-- **HTTP**: `GET https://app.spaicely.com/api/domains/search/bakkerijjansen,jansenbrood.nl/nl,com,eu` (names, then extensions, in the path; `?names=...&extensions=...` works too, but some fetch tools drop the query string)
+- **HTTP**: `GET https://app.spaicely.com/api/domains/search/harpersbakery,harpersbread.co.uk/co.uk,com,eu` (names, then extensions, in the path; `?names=...&extensions=...` works too, but some fetch tools drop the query string)
 
 A bare name is tried with every extension in `extensions`, or with the 31 people ask for most (Spaicely sells over 700: see `all` in /api/domains/extensions, and pass a fitting one such as .london or .restaurant); a full domain is checked as given. At most 50 domains per request, so split bigger batches.
 
@@ -35,7 +35,7 @@ The first check is quick and looks at DNS only. When the user likes a few names,
 ## How to brainstorm
 
 1. If the description is thin, ask at most two short questions: where, for whom, what tone. Otherwise start.
-2. Think of 20 to 30 names in different styles: the plain name, name plus place or trade (bakkerijjansen, jansenhaarlem), a short invented word, a verb or call to action, something playful, and a domain hack where the extension finishes the word.
+2. Think of 20 to 30 names in different styles: the plain name, name plus place or trade (harpersbakery, harpersyork), a short invented word, a verb or call to action, something playful, and a domain hack where the extension finishes the word.
 3. Keep names short, easy to say aloud and to spell after hearing them once. Avoid hyphens and digits unless the brand has them, and avoid other companies' trademarks.
 4. Check every candidate before you show anything. Never call a name free without checking it.
 5. Show the free names first, grouped by style, each with one line on why it works. Call `likely_available` "probably free". Check the favourites deeply before the user chooses, and say that registration checks again.

@@ -9,7 +9,7 @@ Spaicely hosts what you upload, as it is. Whatever a good site needs beyond its 
 
 ## Ask first
 
-- **The domain.** Sitemaps, canonical links and link previews need full addresses such as `https://bakkerijjansen.nl/over/`. Use the domain connected to the site (`account.whoami`, `domains.status`). No domain yet? Ask which it will be, and use that.
+- **The domain.** Sitemaps, canonical links and link previews need full addresses such as `https://harpersbakery.co.uk/about/`. Use the domain connected to the site (`account.whoami`, `domains.status`). No domain yet? Ask which it will be, and use that.
 - **Languages.** One language, or several in folders (`/`, `/en/`, `/de/`).
 - **The facts.** Name, what the business does, address, phone, opening hours, social media accounts. They go into the pages and into the structured data. Never make up an address, opening hours or reviews.
 
@@ -17,7 +17,7 @@ Spaicely hosts what you upload, as it is. Whatever a good site needs beyond its 
 
 | File | What it is for |
 | --- | --- |
-| `index.html` | The home page. Every other page is a folder with its own `index.html` (`/over/index.html`), linked as `/over/`. |
+| `index.html` | The home page. Every other page is a folder with its own `index.html` (`/about/index.html`), linked as `/about/`. |
 | `404.html` | For addresses that do not exist, in the style and language of the site, with a link home. |
 | `robots.txt` | Lets everyone in and names the sitemap. |
 | `sitemap.xml` | Every page that should be found, by full URL. |
@@ -36,7 +36,7 @@ For parts many sites need (a cookie notice, forms that stay on the page, videos 
 User-agent: *
 Allow: /
 
-Sitemap: https://bakkerijjansen.nl/sitemap.xml
+Sitemap: https://harpersbakery.co.uk/sitemap.xml
 ```
 
 `sitemap.xml`, with `lastmod` the date the page last really changed:
@@ -44,8 +44,8 @@ Sitemap: https://bakkerijjansen.nl/sitemap.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bakkerijjansen.nl/</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://bakkerijjansen.nl/over/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://harpersbakery.co.uk/</loc><lastmod>2026-10-26</lastmod></url>
+  <url><loc>https://harpersbakery.co.uk/about/</loc><lastmod>2026-10-26</lastmod></url>
 </urlset>
 ```
 
@@ -54,36 +54,36 @@ Leave out `404.html` and pages marked `noindex`. Update the sitemap whenever you
 `llms.txt`:
 
 ```markdown
-# Bakkerij Jansen
+# Harper's Bakery
 
-> Bakery in Haarlem since 1952: bread, pastry and cakes to order. Open Tuesday to Saturday.
+> Bakery in York since 1952: bread, pastry and cakes to order. Open Tuesday to Saturday.
 
-- [About us](https://bakkerijjansen.nl/over/): the family and how we bake
-- [Cakes to order](https://bakkerijjansen.nl/taarten/): prices and how to order
-- [Contact](https://bakkerijjansen.nl/contact/): address, opening hours, phone
+- [About us](https://harpersbakery.co.uk/about/): the family and how we bake
+- [Cakes to order](https://harpersbakery.co.uk/cakes/): prices and how to order
+- [Contact](https://harpersbakery.co.uk/contact/): address, opening hours, phone
 ```
 
 ## The head of every page
 
 ```html
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taarten op bestelling | Bakkerij Jansen</title>
-  <meta name="description" content="Verjaardag, bruiloft of zomaar: bestel uw taart twee dagen vooraf. Ophalen in Haarlem.">
-  <link rel="canonical" href="https://bakkerijjansen.nl/taarten/">
+  <title>Cakes to order | Harper's Bakery</title>
+  <meta name="description" content="Birthday, wedding or just because: order your cake two days ahead. Collect in York.">
+  <link rel="canonical" href="https://harpersbakery.co.uk/cakes/">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Bakkerij Jansen">
-  <meta property="og:title" content="Taarten op bestelling">
-  <meta property="og:description" content="Bestel uw taart twee dagen vooraf.">
-  <meta property="og:url" content="https://bakkerijjansen.nl/taarten/">
-  <meta property="og:image" content="https://bakkerijjansen.nl/og.jpg">
+  <meta property="og:site_name" content="Harper's Bakery">
+  <meta property="og:title" content="Cakes to order">
+  <meta property="og:description" content="Order your cake two days ahead.">
+  <meta property="og:url" content="https://harpersbakery.co.uk/cakes/">
+  <meta property="og:image" content="https://harpersbakery.co.uk/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -110,19 +110,19 @@ Describe the business in JSON-LD on the home page, so search engines can show th
   "@graph": [
     {
       "@type": "Bakery",
-      "@id": "https://bakkerijjansen.nl/#business",
-      "name": "Bakkerij Jansen",
-      "url": "https://bakkerijjansen.nl/",
-      "logo": "https://bakkerijjansen.nl/icon-512.png",
-      "image": "https://bakkerijjansen.nl/og.jpg",
-      "telephone": "+31 23 123 4567",
-      "address": { "@type": "PostalAddress", "streetAddress": "Grote Markt 1", "postalCode": "2011 RD", "addressLocality": "Haarlem", "addressCountry": "NL" },
+      "@id": "https://harpersbakery.co.uk/#business",
+      "name": "Harper's Bakery",
+      "url": "https://harpersbakery.co.uk/",
+      "logo": "https://harpersbakery.co.uk/icon-512.png",
+      "image": "https://harpersbakery.co.uk/og.jpg",
+      "telephone": "+44 1904 123456",
+      "address": { "@type": "PostalAddress", "streetAddress": "7 Granary Lane", "postalCode": "YO1 8XN", "addressLocality": "York", "addressCountry": "GB" },
       "openingHoursSpecification": [
         { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "17:00" }
       ],
-      "sameAs": ["https://www.instagram.com/bakkerijjansen", "https://www.facebook.com/bakkerijjansen"]
+      "sameAs": ["https://www.instagram.com/harpersbakery", "https://www.facebook.com/harpersbakery"]
     },
-    { "@type": "WebSite", "@id": "https://bakkerijjansen.nl/#website", "url": "https://bakkerijjansen.nl/", "name": "Bakkerij Jansen", "inLanguage": "nl" }
+    { "@type": "WebSite", "@id": "https://harpersbakery.co.uk/#website", "url": "https://harpersbakery.co.uk/", "name": "Harper's Bakery", "inLanguage": "en" }
   ]
 }
 </script>
@@ -216,9 +216,9 @@ A blog post, an announcement or a page for a launch can go along with a version 
 - Every version of a page lists all versions, itself included, plus `x-default`:
 
 ```html
-<link rel="alternate" hreflang="nl" href="https://bakkerijjansen.nl/taarten/">
-<link rel="alternate" hreflang="en" href="https://bakkerijjansen.nl/en/cakes/">
-<link rel="alternate" hreflang="x-default" href="https://bakkerijjansen.nl/taarten/">
+<link rel="alternate" hreflang="en" href="https://harpersbakery.co.uk/cakes/">
+<link rel="alternate" hreflang="fr" href="https://harpersbakery.co.uk/fr/gateaux/">
+<link rel="alternate" hreflang="x-default" href="https://harpersbakery.co.uk/cakes/">
 ```
 
 - A visible language switch with links, never an automatic redirect on the browser language. The building block `language` does this, and offers the visitor's language once.
@@ -266,7 +266,7 @@ A static site can still take messages and signups. Spaicely handles them on `htt
 
 **A discount code in exchange for an email address**: use `kind: "coupon"`.
 
-- One code for everyone: `coupon_code: "WELCOME10"`. A unique code per visitor: `coupon_codes: ["JANSEN-001", ...]` (create them in the shop or till first; up to 1000 per call, add more later with `scripts.configure`, `clear_coupons: true` removes the codes not given out yet).
+- One code for everyone: `coupon_code: "WELCOME10"`. A unique code per visitor: `coupon_codes: ["HARPER-001", ...]` (create them in the shop or till first; up to 1000 per call, add more later with `scripts.configure`, `clear_coupons: true` removes the codes not given out yet).
 - The recipient gets by mail what the visitor filled in and which code they got, and a notice when 10 codes are left and when they ran out. Without codes the status is `waiting_for_codes`.
 - `delivery: "mail"` (the default) sends the code to the address filled in. `delivery: "direct"` works only with codes everyone gets; with `fetch` you get `{"ok": true, "code": ...}` to show on the page.
 - Codes with a period: `dated_codes: [{"code": "WEEK45", "valid_from": "2026-11-03", "valid_until": "2026-11-09", "shared": true}]`. With `shared: true` everyone who asks during that period gets the same code (a code per week or per campaign); without it each code goes out once and the mail says until when it is valid. Dates without a time are whole days in Dutch time. Order: first a shared code valid now, then the unique codes, then `coupon_code`.
@@ -310,11 +310,11 @@ On the Shop plan a site sells by itself. The buyer pays through Stripe Checkout,
 ```json
 {
   "products": [
-    { "id": "mok-blauw", "name": "Blue mug", "price": 1495, "image": "/img/mok-blauw.jpg", "description": "Hand thrown, 300 ml" },
-    { "id": "bord", "name": "Plate", "price": 2000 }
+    { "id": "mug-blue", "name": "Blue mug", "price": 1495, "image": "/img/mug-blue.jpg", "description": "Hand thrown, 300 ml" },
+    { "id": "plate", "name": "Plate", "price": 2000 }
   ],
   "shipping": [
-    { "id": "nl", "name": "Shipping in the Netherlands and Belgium", "price": 495, "countries": ["NL", "BE"] }
+    { "id": "uk", "name": "Shipping in the UK", "price": 495, "countries": ["GB"] }
   ]
 }
 ```
@@ -324,7 +324,7 @@ Sizes and colours are **variants**: each variant has its own `id`, and that is w
 ```json
 {
   "parts": ["data/products/shirts.json", "data/products/mugs.json"],
-  "shipping": [ { "id": "nl", "name": "...", "price": 495, "countries": ["NL", "BE"] } ]
+  "shipping": [ { "id": "uk", "name": "...", "price": 495, "countries": ["GB"] } ]
 }
 ```
 
@@ -351,7 +351,7 @@ Sizes and colours are **variants**: each variant has its own `id`, and that is w
     const answer = await response.json();
     if (answer.url) location.href = answer.url; else alert(answer.message);
   }
-  // checkout([{ id: "mok-blauw", quantity: 2 }], "nl")
+  // checkout([{ id: "mug-blue", quantity: 2 }], "uk")
 </script>
 ```
 
